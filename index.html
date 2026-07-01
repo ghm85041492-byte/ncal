@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>새로미 계산기</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'맑은 고딕';
+}
+
+body{
+
+background:#e8d9ff;
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+overflow:hidden;
+
+}
+
+/* 수학 배경 */
+
+body::before{
+
+content:"π   Σ   ∫   √   Δ   θ   ∞   π   Σ   ∫";
+
+position:absolute;
+
+font-size:90px;
+
+color:rgba(255,255,255,0.15);
+
+top:40px;
+
+left:30px;
+
+transform:rotate(-15deg);
+
+}
+
+.container{
+
+width:450px;
+
+background:white;
+
+border-radius:20px;
+
+box-shadow:0px 10px 30px rgba(0,0,0,.3);
+
+padding:20px;
+
+}
+
+.title{
+
+font-size:38px;
+
+text-align:center;
+
+font-weight:bold;
+
+color:#6a1b9a;
+
+margin-bottom:15px;
+
+text-shadow:2px 2px 5px pink;
+
+}
+
+.display{
+
+background:black;
+
+color:#00ff00;
+
+font-size:34px;
+
+height:60px;
+
+padding:10px;
+
+border-radius:10px;
+
+text-align:right;
+
+overflow-x:auto;
+
+}
+
+.history{
+
+margin-top:15px;
+
+height:170px;
+
+overflow-y:auto;
+
+background:#f7f4ff;
+
+border:2px solid #c8a2ff;
+
+border-radius:10px;
+
+padding:10px;
+
+font-size:18px;
+
+}
+
+.history b{
+
+color:#6a1b9a;
+
+}
+
+.buttons{
+
+margin-top:15px;
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:10px;
+
+}
+
+button{
+
+height:70px;
+
+font-size:28px;
+
+border:none;
+
+border-radius:15px;
+
+cursor:pointer;
+
+transition:.2s;
+
+font-weight:bold;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+.num{
+
+background:#ffffff;
+
+}
+
+.op{
+
+background:#d5b4ff;
+
+}
+
+.equal{
+
+background:#8e44ad;
+
+color:white;
+
+}
+
+.clear{
+
+background:#ff6b6b;
+
+color:white;
+
+}
+
+.footer{
+
+margin-top:15px;
+
+text-align:center;
+
+font-size:28px;
+
+font-weight:bold;
+
+color:#6a1b9a;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">
+
+📐 새로미 계산기 📐
+
+</div>
+
+<div class="display" id="display">0</div>
+
+<div class="history" id="history">
+
+<b>계산 과정</b><br>
+
+</div>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearAll()">C</button>
+<button class="op" onclick="append('%')">%</button>
+<button class="op" onclick="append('/')">÷</button>
+<button class="op" onclick="append('*')">×</button>
+
+<button class="num" onclick="append('7')">7</button>
+<button class="num" onclick="append('8')">8</button>
+<button class="num" onclick="append('9')">9</button>
+<button class="op" onclick="append('-')">-</button>
+
+<button class="num" onclick="append('4')">4</button>
+<button class="num" onclick="append('5')">5</button>
+<button class="num" onclick="append('6')">6</button>
+<button class="op" onclick="append('+')">+</button>
+
+<button class="num" onclick="append('1')">1</button>
+<button class="num" onclick="append('2')">2</button>
+<button class="num" onclick="append('3')">3</button>
+<button class="equal" onclick="calculate()">=</button>
+
+<button class="num" onclick="append('0')">0</button>
+<button class="num" onclick="append('00')">00</button>
+<button class="num" onclick="append('.')">.</button>
+<button class="op" onclick="backspace()">⌫</button>
+
+</div>
+
+<div class="footer">
+
+구향민
+
+</div>
+
+</div>
+
+<script>
+
+let exp="";
+
+function append(v){
+
+exp+=v;
+
+document.getElementById("display").innerHTML=exp;
+
+}
+
+function calculate(){
+
+if(exp=="") return;
+
+try{
+
+let result=eval(exp);
+
+document.getElementById("history").innerHTML+=
+
+exp+" = <b>"+result+"</b><br>";
+
+exp=result.toString();
+
+document.getElementById("display").innerHTML=exp;
+
+}catch{
+
+document.getElementById("display").innerHTML="오류";
+
+}
+
+}
+
+function clearAll(){
+
+exp="";
+
+document.getElementById("display").innerHTML="0";
+
+document.getElementById("history").innerHTML="<b>계산 과정</b><br>";
+
+}
+
+function backspace(){
+
+exp=exp.slice(0,-1);
+
+if(exp=="") exp="";
+
+document.getElementById("display").innerHTML=exp||"0";
+
+}
+
+</script>
+
+</body>
+</html>
